@@ -347,6 +347,10 @@ Durante la investigación también realizamos experimentos con técnicas de apre
 
 ### 6.2. Construcción del pipeline de entrenamiento
 
+**[Ver el pipeline en Python](src/training_pipeline.py)** · [Comparativa de modelos](src/model_benchmark.py) · [Clasificación de texto](src/zero_shot_pipeline.py)
+
+Para probarlo en CPU con datos sintéticos, instala las [dependencias de entrenamiento](requirements-training.txt) y ejecuta `python -m src.training_pipeline`. La [guía de entrenamiento](data/README.md) explica cómo comparar los cinco modelos y utilizar un CSV propio.
+
 Uno de los aprendizajes más importantes del TFM fue aprender a estructurar correctamente el proceso de entrenamiento y evaluación de los modelos.
 
 Con la orientación de nuestra tutora, trabajamos en la construcción de un pipeline utilizando las herramientas de Scikit-learn, con el objetivo de aplicar las transformaciones de manera consistente, reducir la duplicación de código y facilitar la comparación entre diferentes algoritmos.
@@ -744,13 +748,18 @@ madrid-airbnb-price-prediction/
 │   ├── demo.png
 │   └── error_by_price.png
 │
+├── src/
+├── data/README.md
 ├── tests/
+│   ├── test_training.py
 │   └── test_pricing.py
 │
 ├── app.py
 ├── pricing.py
 ├── requirements.txt
 ├── requirements-dev.txt
+├── requirements-training.txt
+├── requirements-nlp.txt
 ├── pyproject.toml
 ├── documentacion_tfm_app_streamlit.md
 ├── .gitattributes
@@ -767,7 +776,7 @@ madrid-airbnb-price-prediction/
 | [`tests/`](tests/) | Pruebas automatizadas |
 | [Documentación técnica](documentacion_tfm_app_streamlit.md) | Metodología, funcionamiento y limitaciones |
 
-El repositorio está orientado a la reproducción de la inferencia. Los datasets originales y los scripts experimentales completos del TFM no se distribuyen en esta versión pública.
+El repositorio incluye la demo y una adaptación del entrenamiento del TFM. Los datos originales se mantienen fuera del repositorio.
 
 ---
 

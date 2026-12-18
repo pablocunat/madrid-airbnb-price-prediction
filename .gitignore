@@ -35,7 +35,9 @@ credentials*.json
 .agents/
 
 # Private datasets and training outputs
-data/
+data/*
+!data/README.md
+artifacts/
 datasets/
 *.csv
 *.tsv
