@@ -1,0 +1,11 @@
+Segmento,Modelo,Train R2 (log),CV R2 (log),CV R2 std,Test R2 (log),Test MAE EUR,Test RMSE EUR,Overfit gap,Test MAPE (%),Device
+Entire home/apt,LinearRegression,0.37,0.359,0.014,0.378,26.5,38.5,0.011,31.7,CPU
+Entire home/apt,XGBoost,0.683,0.509,0.012,0.52,23.0,33.7,0.174,27.4,GPU NVIDIA RTX 5080 (CUDA)
+Entire home/apt,RandomForest,0.644,0.446,0.013,0.456,24.7,35.6,0.198,29.5,CPU
+Entire home/apt,LightGBM,0.679,0.497,0.014,0.508,23.3,34.0,0.182,27.9,GPU NVIDIA RTX 5080 (OpenCL)
+Entire home/apt,CatBoost,0.582,0.494,0.017,0.512,23.2,33.9,0.088,27.7,GPU NVIDIA RTX 5080
+Private room,LinearRegression,0.266,0.241,0.029,0.216,17.0,36.9,0.025,37.9,CPU
+Private room,XGBoost,0.472,0.37,0.019,0.376,15.2,32.0,0.102,32.5,GPU NVIDIA RTX 5080 (CUDA)
+Private room,RandomForest,0.353,0.271,0.019,0.266,16.3,33.5,0.082,35.7,CPU
+Private room,LightGBM,0.489,0.378,0.019,0.386,15.2,31.7,0.111,32.4,GPU NVIDIA RTX 5080 (OpenCL)
+Private room,CatBoost,0.42,0.354,0.02,0.362,15.3,32.2,0.066,32.9,GPU NVIDIA RTX 5080

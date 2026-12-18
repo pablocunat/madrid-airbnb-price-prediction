@@ -1,0 +1,65 @@
+﻿feature,mean_abs_shap
+accommodates,0.09035959009279007
+bedrooms,0.08458901548616883
+reviews_per_month,0.07155254589016984
+bathrooms_num,0.07090206842743088
+latitude,0.0648899488492564
+calculated_host_listings_count,0.044913051436257054
+score_economico,0.03145169473069353
+review_scores_rating,0.030669235419137297
+host_years,0.025022262120739578
+longitude,0.023947366467842287
+availability_365,0.02361638497699723
+host_acceptance_rate,0.02143556623927062
+review_scores_cleanliness,0.017820684107717265
+n_amenities,0.017115106414208756
+score_lujo,0.01546217029695232
+host_response_rate,0.008811333014161515
+number_of_reviews,0.007558475671284239
+beds,0.007133256480236634
+n_host_verifications,0.0069953292922040325
+score_ideal_para_familias,0.00696704997224438
+score_viaje_de_negocios,0.00545730924097727
+property_type_Entire serviced apartment,0.004872116259385122
+review_scores_location,0.00452286295614325
+score_ubicacion_centrica,0.0031163703032204204
+instant_bookable,0.0029255971589640436
+neighbourhood_group_cleansed_Centro,0.0026084441838652894
+neighbourhood_group_cleansed_Tetuán,0.0023701766088501607
+neighbourhood_group_cleansed_Salamanca,0.0018661160017317275
+neighbourhood_group_cleansed_Puente de Vallecas,0.0007996901395871346
+neighbourhood_group_cleansed_Latina,0.0006868445505575456
+host_is_superhost,0.0006162013762629923
+neighbourhood_group_cleansed_Fuencarral - El Pardo,0.0005635079960409741
+neighbourhood_group_cleansed_Ciudad Lineal,0.0004994073035372847
+property_type_Entire loft,0.0004911684014844436
+neighbourhood_group_cleansed_Moratalaz,0.0003896062986082521
+neighbourhood_group_cleansed_Chamberí,0.0003212465895643373
+property_type_Other,0.00023931860923183555
+has_reviews,0.00022931423407995707
+neighbourhood_group_cleansed_Barajas,0.00014774263725298876
+property_type_Entire house,0.00014402663440492161
+host_identity_verified,0.00013341013448715653
+neighbourhood_group_cleansed_Carabanchel,0.00010782327236795633
+neighbourhood_group_cleansed_San Blas - Canillejas,0.00010537858596129674
+neighbourhood_group_cleansed_Chamartín,9.704433174010895e-05
+neighbourhood_group_cleansed_Villa de Vallecas,3.7990009089439014e-05
+neighbourhood_group_cleansed_Vicálvaro,3.5699338566780485e-05
+neighbourhood_group_cleansed_Moncloa - Aravaca,3.451906826046862e-05
+neighbourhood_group_cleansed_Usera,2.682036212830246e-05
+private_bath,0.0
+neighbourhood_group_cleansed_Villaverde,0.0
+neighbourhood_group_cleansed_Hortaleza,0.0
+neighbourhood_group_cleansed_Retiro,0.0
+property_type_Entire condominium,0.0
+property_type_Private room in apartment,0.0
+property_type_Private room in bed and breakfast,0.0
+property_type_Private room in condominium,0.0
+property_type_Private room in guest suite,0.0
+property_type_Private room in hostel,0.0
+property_type_Private room in house,0.0
+property_type_Private room in townhouse,0.0
+property_type_Room in boutique hotel,0.0
+property_type_Room in hostel,0.0
+property_type_Room in hotel,0.0
+property_type_Shared room in apartment,0.0

@@ -1,0 +1,9 @@
+# Inference and interactive demo (Python 3.11)
+catboost==1.2.10
+lightgbm==4.7.0
+numpy==2.4.6
+pandas==3.1.2
+streamlit==1.68.0
+streamlit-folium==0.28.1
+folium==1.0.0
+geopy==2.5.0

@@ -1,0 +1,4 @@
+models/*.cbm binary
+models/*.txt text eol=lf
+models/*.json text eol=lf
+models/*.csv text eol=lf

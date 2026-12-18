@@ -1,0 +1,65 @@
+﻿feature,mean_abs_shap
+accommodates,0.1356161454296987
+reviews_per_month,0.08040229514119544
+availability_365,0.07274964822553652
+latitude,0.06427714071504408
+private_bath,0.061012288499726286
+host_acceptance_rate,0.05542881871137848
+host_response_rate,0.03625446342215599
+longitude,0.02556171407319303
+instant_bookable,0.024473631663875454
+score_ubicacion_centrica,0.023630442297448827
+host_years,0.02338042427878165
+score_economico,0.022680452238579143
+calculated_host_listings_count,0.020997434230098942
+score_lujo,0.020187240564467447
+number_of_reviews,0.01657459735759672
+review_scores_cleanliness,0.016540055665030588
+review_scores_rating,0.016434727137697246
+neighbourhood_group_cleansed_Centro,0.0149515204058809
+property_type_Private room in apartment,0.012429956919730723
+n_amenities,0.011129275693826969
+score_viaje_de_negocios,0.010493277470327632
+beds,0.007711241830898608
+score_ideal_para_familias,0.006129348004699534
+neighbourhood_group_cleansed_Ciudad Lineal,0.0055678636628628455
+review_scores_location,0.004399210324937139
+property_type_Private room in hostel,0.003452333551270028
+neighbourhood_group_cleansed_Latina,0.003050301291824289
+bathrooms_num,0.0030184985264875
+neighbourhood_group_cleansed_Puente de Vallecas,0.002957150620341091
+bedrooms,0.00289896841924126
+neighbourhood_group_cleansed_Tetuán,0.0022962667208670166
+n_host_verifications,0.0015627032727233065
+host_identity_verified,0.0015195513835368076
+neighbourhood_group_cleansed_Barajas,0.0006945125654103331
+has_reviews,0.000316396993869031
+neighbourhood_group_cleansed_San Blas - Canillejas,0.0002897338949651585
+neighbourhood_group_cleansed_Chamberí,0.0002037241018559307
+property_type_Private room in house,9.414204044233106e-05
+host_is_superhost,0.0
+neighbourhood_group_cleansed_Carabanchel,0.0
+neighbourhood_group_cleansed_Chamartín,0.0
+neighbourhood_group_cleansed_Moratalaz,0.0
+neighbourhood_group_cleansed_Salamanca,0.0
+neighbourhood_group_cleansed_Retiro,0.0
+neighbourhood_group_cleansed_Usera,0.0
+neighbourhood_group_cleansed_Moncloa - Aravaca,0.0
+neighbourhood_group_cleansed_Hortaleza,0.0
+neighbourhood_group_cleansed_Fuencarral - El Pardo,0.0
+neighbourhood_group_cleansed_Villaverde,0.0
+neighbourhood_group_cleansed_Villa de Vallecas,0.0
+neighbourhood_group_cleansed_Vicálvaro,0.0
+property_type_Entire condominium,0.0
+property_type_Entire serviced apartment,0.0
+property_type_Other,0.0
+property_type_Entire loft,0.0
+property_type_Entire house,0.0
+property_type_Private room in condominium,0.0
+property_type_Private room in bed and breakfast,0.0
+property_type_Private room in guest suite,0.0
+property_type_Private room in townhouse,0.0
+property_type_Room in boutique hotel,0.0
+property_type_Room in hostel,0.0
+property_type_Room in hotel,0.0
+property_type_Shared room in apartment,0.0
