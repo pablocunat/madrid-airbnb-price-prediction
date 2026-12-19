@@ -349,7 +349,13 @@ Durante la investigación también realizamos experimentos con técnicas de apre
 
 **[Ver el pipeline en Python](src/training_pipeline.py)** · [Comparativa de modelos](src/model_benchmark.py) · [Clasificación de texto](src/zero_shot_pipeline.py)
 
-Para probarlo en CPU con datos sintéticos, instala las [dependencias de entrenamiento](requirements-training.txt) y ejecuta `python -m src.training_pipeline`. La [guía de entrenamiento](data/README.md) explica cómo comparar los cinco modelos y utilizar un CSV propio.
+Para comparar los cinco modelos con la mediana por distrito en CPU, instala las [dependencias de entrenamiento](requirements-training.txt) y ejecuta el benchmark con datos sintéticos.
+
+```bash
+python -m src.training_pipeline --benchmark --eda --plots
+```
+
+Añade `--tune` para probar los [hiperparámetros del TFM](src/hyperparameter_tuning.py) con validación cruzada anidada. La [guía de entrenamiento](data/README.md) explica cómo usar un CSV propio e interpretar los resultados.
 
 Uno de los aprendizajes más importantes del TFM fue aprender a estructurar correctamente el proceso de entrenamiento y evaluación de los modelos.
 
@@ -578,6 +584,15 @@ Esta comparación formó parte de nuestra decisión de buscar un equilibrio entr
 LightGBM obtuvo el mejor resultado de validación cruzada y R² de test en este segmento.
 
 > El R² se calcula sobre la escala logarítmica. MAE y RMSE se expresan en euros por noche tras invertir la transformación.
+
+### 7.3. ¿Cuánto mejora la predicción frente a la mediana del distrito?
+
+Como referencia, calculamos la [mediana por distrito](src/baseline.py) con los precios de entrenamiento de cada segmento. La comparamos con las predicciones originales del TFM para los mismos 3.337 anuncios de prueba.
+
+| Segmento | MAE de la mediana | MAE del modelo del TFM | Reducción del MAE |
+|---|---:|---:|---:|
+| Apartamentos completos | 33,97 € | 23,25 € (CatBoost) | 31,55 % |
+| Habitaciones privadas | 18,04 € | 15,15 € (LightGBM) | 15,99 % |
 
 📄 [Consultar el benchmark completo](reports/benchmark.csv)
 

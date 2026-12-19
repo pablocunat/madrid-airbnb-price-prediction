@@ -26,4 +26,4 @@ jobs:
       - run: ruff check app.py pricing.py src tests
       - run: ruff format --check app.py pricing.py src tests
       - run: python -m pytest -q
-      - run: python -m src.training_pipeline --benchmark
+      - run: python -m src.training_pipeline --benchmark --eda --plots

@@ -12,7 +12,7 @@ python -m src.training_pipeline
 python -m src.training_pipeline --benchmark --segment private
 ```
 
-El primer entrenamiento usa 600 filas ficticias generadas con semilla 42. Ajusta CatBoost para apartamentos y LightGBM para habitaciones. El segundo comando añade regresión lineal, Random Forest y XGBoost al comparar los cinco modelos para habitaciones. Elimina `--segment private` para comparar los dos segmentos. El modo opcional `--gpu` requiere soporte de GPU en los algoritmos de boosting y controladores compatibles.
+El primer entrenamiento usa 600 filas ficticias generadas con semilla 42. Ajusta CatBoost para apartamentos y LightGBM para habitaciones. El segundo entrenamiento compara cinco modelos para habitaciones con la mediana de precio por distrito. Si un distrito no aparece en el entrenamiento, se usa la mediana del segmento. Elimina `--segment private` para comparar los dos segmentos. El modo opcional `--gpu` requiere soporte de GPU en los algoritmos de boosting y controladores compatibles.
 
 Las métricas sintéticas solo permiten comprobar el funcionamiento. No son resultados del TFM.
 
@@ -36,9 +36,24 @@ En el estudio original, el percentil 95 tras limitar los precios a 700 € dio 2
 
 La partición es 80/20 por segmento. Cada uno de los cinco pliegues ajusta su propio escalador sobre 23 variables numéricas. El resto de columnas pasa sin modificar. El modelo aprende sobre `log1p(price)`. Se mide R² en escala logarítmica y se invierte la transformación para los errores en euros.
 
-El informe `metrics.csv` compara las configuraciones fijas. El modelo exportado por segmento es el elegido en el TFM, sin utilizar el error de prueba para elegirlo de nuevo. El entrenamiento en CPU puede producir cifras distintas a la ejecución histórica en GPU.
+## Benchmark y ajuste de hiperparámetros
 
-En `artifacts/synthetic/` o `artifacts/local/` se generan las métricas, árboles nativos, parámetros del escalador e importancia SHAP global. Cada ejecución reemplaza los resultados homónimos. Los JSON de entrenamiento no incluyen los metadatos de interfaz ni las huellas de la demo.
+```bash
+python -m src.training_pipeline --benchmark --tune --eda --plots
+```
+
+Por defecto, `--benchmark` compara configuraciones fijas. Con `--tune`, el pipeline usa `RandomizedSearchCV` para probar 15 configuraciones de cada modelo de árboles. En cada uno de los cinco pliegues externos se repite la búsqueda con cinco pliegues internos. Después se vuelve a ajustar sobre todo el entrenamiento. Para una prueba corta, añade `--segment private --n-iter 1`. La regresión lineal y la mediana se evalúan en las mismas particiones externas con parámetros fijos.
+
+El criterio de ajuste y selección es el menor MAE en euros. Con `--metric r2` se maximiza el R² logarítmico. La columna `selected` de `metrics.csv` identifica el modelo de aprendizaje automático elegido por validación cruzada antes de evaluar el 20 % de prueba. La mediana sirve de referencia.
+
+## Archivos generados
+
+Los resultados se guardan en `artifacts/synthetic/` o `artifacts/local/`. Con `--tune` se usa la subcarpeta `tuned/`. Cada ejecución reemplaza los archivos del mismo nombre.
+
+- `metrics.csv` y `log.txt` recogen métricas, tiempos y parámetros ajustados. El informe de errores por distrito corresponde al modelo seleccionado. Un sesgo positivo indica que el modelo subestima el precio.
+- `--eda` genera resúmenes, correlaciones y precios por distrito solo con datos de entrenamiento. El percentil 95 del gráfico es descriptivo.
+- `--plots` guarda gráficos PNG de validación, residuos e importancia de variables. Las importancias nativas usan métodos distintos y solo se interpretan dentro de cada modelo.
+- Para mantener la arquitectura del TFM se exportan CatBoost para apartamentos y LightGBM para habitaciones, junto con su escalador y su importancia SHAP global, aunque otro modelo gane la comparación. Los JSON de entrenamiento carecen de los metadatos de interfaz y las huellas de la demo. Los resultados en CPU pueden diferir de los históricos en GPU.
 
 ## NLP opcional
 

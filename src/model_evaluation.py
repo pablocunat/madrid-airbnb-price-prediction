@@ -12,15 +12,12 @@ from sklearn.metrics import (
     root_mean_squared_error,
 )
 
+from .baseline import districts
 
-def metrics(cv, y_test, predicted_log):
+
+def metrics(y_test, predicted_log):
     actual, predicted = np.expm1(y_test), np.expm1(predicted_log)
-    train, valid = cv["train_score"].mean(), cv["test_score"].mean()
     return {
-        "train_r2_log": train,
-        "cv_r2_log": valid,
-        "cv_std": cv["test_score"].std(),
-        "gap": train - valid,
         "test_r2_log": r2_score(y_test, predicted_log),
         "mae_eur": mean_absolute_error(actual, predicted),
         "rmse_eur": root_mean_squared_error(actual, predicted),
@@ -62,3 +59,42 @@ def export_pipeline(pipe, segment, x_test, destination):
     ranking.sort_values("mean_abs_shap", ascending=False).to_csv(
         destination / f"{segment}_shap.csv", index=False
     )
+
+
+def residuals(x, y_log, predicted_log):
+    predicted = np.expm1(predicted_log)
+    error = np.expm1(y_log) - predicted
+    return pd.DataFrame(
+        {
+            "district": districts(x),
+            "predicted_eur": predicted,
+            "residual_eur": error,
+            "error_eur": error.abs(),
+        }
+    )
+
+
+def native_importance(pipe):
+    tree = pipe["model"]
+    names = pipe["pre"].get_feature_names_out()
+    if hasattr(tree, "coef_"):
+        raw = np.abs(tree.coef_)
+        method = "absolute coefficient"
+    else:
+        raw = tree.feature_importances_
+        method = (
+            getattr(tree, "importance_type", None)
+            or {
+                "CatBoostRegressor": "prediction value change",
+                "XGBRegressor": "gain",
+                "RandomForestRegressor": "impurity decrease",
+            }[type(tree).__name__]
+        )
+    total = raw.sum()
+    return pd.DataFrame(
+        {
+            "feature": names,
+            "share": raw / total if total else raw,
+            "method": method,
+        }
+    ).sort_values("share", ascending=False)
